@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PDF → XLSX Converter (Offline)</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="hero">
+      <h1>PDF&nbsp;→&nbsp;XLSX</h1>
+      <p class="tagline">Drop a PDF, get a spreadsheet. Runs 100% in your browser — no upload, no internet required.</p>
+      <span class="offline-badge" id="offlineBadge">● Offline ready</span>
+    </header>
+
+    <!-- Drop zone -->
+    <section id="dropZone" class="dropzone" tabindex="0" aria-label="Upload a PDF file">
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+      <div class="dz-inner">
+        <svg viewBox="0 0 24 24" class="dz-icon" aria-hidden="true">
+          <path d="M12 16V4m0 0L8 8m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="dz-title">Drag &amp; drop your PDF here</p>
+        <p class="dz-sub">or <button type="button" id="browseBtn" class="link-btn">browse files</button></p>
+        <p class="dz-hint">Your file never leaves this device.</p>
+      </div>
+    </section>
+
+    <!-- Options -->
+    <section class="options" id="options">
+      <label class="opt">
+        <span class="opt-label">Layout</span>
+        <select id="modeSelect">
+          <option value="table">Detect tables (columns &amp; rows)</option>
+          <option value="lines">Plain text (one line per row)</option>
+        </select>
+      </label>
+      <label class="opt">
+        <span class="opt-label">Sheets</span>
+        <select id="sheetSelect">
+          <option value="per-page">One sheet per PDF page</option>
+          <option value="single">All pages in one sheet</option>
+        </select>
+      </label>
+      <label class="opt opt-range" id="sensitivityWrap">
+        <span class="opt-label">Column sensitivity <em id="sensVal">10</em></span>
+        <input type="range" id="sensitivity" min="2" max="40" value="10" />
+      </label>
+    </section>
+
+    <!-- Status / progress -->
+    <section id="statusArea" class="status hidden">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <p id="statusText">Working…</p>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="result hidden">
+      <div class="result-head">
+        <div>
+          <h2 id="resultName">document.xlsx</h2>
+          <p id="resultMeta" class="result-meta"></p>
+        </div>
+        <div class="result-actions">
+          <button id="downloadBtn" class="btn btn-primary">⬇ Download XLSX</button>
+          <button id="resetBtn" class="btn btn-ghost">Convert another</button>
+        </div>
+      </div>
+      <div class="preview-wrap">
+        <div class="preview-tabs" id="previewTabs"></div>
+        <div class="preview-table-scroll">
+          <table id="previewTable" class="preview-table"></table>
+        </div>
+        <p class="preview-note">Preview shows up to 50 rows &amp; 30 columns of the selected sheet. The download contains everything.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a>
+         &amp; <a href="https://sheetjs.com/" target="_blank" rel="noopener">SheetJS</a>, bundled locally.
+         Best for text-based PDFs — scanned/image PDFs have no extractable text.</p>
+    </footer>
+  </main>
+
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script src="./vendor/pdf.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
